@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Credit financier — simulation et demande de financement personnel ou professionnel.">
+<title>Credit financier | Demande de crédit</title>
+<style>
+:root{--navy:#102b50;--blue:#1b4778;--mint:#65d9b1;--ink:#172437;--muted:#64748b;--bg:#f4f7fb;--line:#e2e8f0;--white:#fff;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--navy);color:white;padding:18px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.2px}.brand span{color:var(--mint)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#e4edf8;text-decoration:none;font-size:.92rem}
+.hero{background:linear-gradient(120deg,#102b50,#1c4d7c);color:white;padding:64px 22px 76px}.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
+.eyebrow{color:var(--mint);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:14px 0}.hero p{color:#d2deed;max-width:620px}
+.hero-card{background:white;color:var(--ink);border-radius:20px;padding:25px;box-shadow:0 18px 50px #071a3333}.hero-card strong{font-size:1.6rem;display:block;margin:8px 0}.hero-card small{color:var(--muted)}
+main{max-width:1120px;margin:-28px auto 60px;padding:0 22px;position:relative}.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px #102b500a;margin-bottom:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:.9rem}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #65d9b133;border-color:#299b7b}input[type=range]{padding:0;accent-color:#168767}
+button,.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--mint);color:#0b2b2a;font-weight:800;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{filter:brightness(.96)}.secondary{background:#e8eef6;color:var(--navy)}.danger{background:#fee4e2;color:var(--danger)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sim-result{background:#f0faf6;border:1px solid #c9f0df;border-radius:14px;padding:18px;margin-top:18px}.sim-result .amount{font-size:2rem;font-weight:850;color:#087a56}.muted{color:var(--muted);font-size:.87rem}.notice{background:#fff8e7;border:1px solid #f5dfaa;border-radius:12px;padding:14px;color:#694b0b;font-size:.88rem;margin-top:18px}
+.hidden{display:none!important}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:.9rem}th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}.status{display:inline-block;border-radius:99px;padding:4px 9px;background:#edf2f7;font-size:.78rem;font-weight:700}.status.pending{background:#fff3cd;color:#775400}.status.approved{background:#dcfce7;color:#166534}.status.rejected{background:#fee2e2;color:#991b1b}
+footer{background:#0d213c;color:#c5d2e2;padding:30px 22px;text-align:center;font-size:.85rem}footer strong{color:white}
+h2{margin:0 0 8px;font-size:1.45rem}h3{margin:0 0 12px}.section-intro{color:var(--muted);margin:0 0 22px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.kpi{padding:16px;border:1px solid var(--line);border-radius:12px}.kpi b{display:block;font-size:1.5rem}.kpi span{font-size:.82rem;color:var(--muted)}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero-inner{grid-template-columns:1fr}.hero{padding-top:42px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.kpis{grid-template-columns:1fr}main{margin-top:-22px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">◈ <span>Credit</span> financier</div>
+  <nav><a href="#simulateur">Simulateur</a><a href="#demande">Demande de prêt</a><a href="#admin">Administration</a></nav>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div><div class="eyebrow">Un financement plus clair</div><h1>Votre projet mérite un coup de pouce.</h1><p>Simulez un financement personnel ou professionnel et transmettez une demande en quelques minutes.</p><a class="btn" href="#demande">Faire une demande</a></div>
+  <div class="hero-card"><small>SIMULATION RAPIDE</small><strong>Un projet. Un plan de remboursement.</strong><p class="muted">Estimez vos mensualités avant de déposer votre demande. Aucune approbation automatique.</p><a href="#simulateur" class="btn">Calculer mes mensualités</a></div>
+ </div>
+</section>
+<main>
+ <div class="tabs">
+  <button class="tab active" data-tab="client">Espace client</button>
+  <button class="tab" data-tab="admin">Administration (démo)</button>
+ </div>
+ <section id="client">
+  <div class="panel" id="simulateur">
+   <h2>Simulateur de crédit</h2><p class="section-intro">Obtenez une estimation indicative de vos mensualités.</p>
+   <div class="grid">
+    <div class="field"><label for="simAmount">Montant souhaité (€)</label><input id="simAmount" type="number" min="100" max="1000000" step="50" value="5000"></div>
+    <div class="field"><label for="simDuration">Durée (mois)</label><select id="simDuration"><option>6</option><option>12</option><option selected>24</option><option>36</option><option>48</option><option>60</option><option>72</option></select></div>
+    <div class="field"><label for="simRate">Taux annuel indicatif (%)</label><input id="simRate" type="number" min="0" max="50" step=".1" value="6"></div>
+   </div>
+   <div class="sim-result"><div class="muted">Mensualité estimée</div><div class="amount" id="monthly">—</div><div class="muted" id="simDetails"></div></div>
+   <p class="muted">Cette simulation n'est pas une offre de prêt. Le taux, les frais, l'assurance et l'éligibilité doivent être confirmés avant toute proposition contractuelle.</p>
+  </div>
+  <div class="panel" id="demande">
+   <h2>Déposer une demande</h2><p class="section-intro">Renseignez vos coordonnées et les caractéristiques de votre projet.</p>
+   <form id="loanForm">
+    <div class="grid">
+     <div class="field"><label for="fullName">Nom complet *</label><input id="fullName" required maxlength="100" autocomplete="name"></div>
+     <div class="field"><label for="email">Adresse e-mail *</label><input id="email" type="email" required autocomplete="email"></div>
+     <div class="field"><label for="phone">Téléphone *</label><input id="phone" type="tel" required maxlength="30" autocomplete="tel"></div>
+     <div class="field"><label for="loanType">Type de financement *</label><select id="loanType" required><option value="Personnel">Prêt personnel</option><option value="Professionnel">Prêt professionnel</option></select></div>
+     <div class="field"><label for="amount">Montant demandé (€) *</label><input id="amount" type="number" min="100" max="1000000" step="50" required value="5000"></div>
+     <div class="field"><label for="duration">Durée souhaitée *</label><select id="duration" required><option value="6">6 mois</option><option value="12">12 mois</option><option value="24" selected>24 mois</option><option value="36">36 mois</option><option value="48">48 mois</option><option value="60">60 mois</option><option value="72">72 mois</option></select></div>
+     <div class="field full"><label for="purpose">Objet du financement *</label><textarea id="purpose" rows="3" required maxlength="1000" placeholder="Décrivez brièvement votre projet..."></textarea></div>
+     <div class="field full"><label><input id="consent" type="checkbox" required style="width:auto;margin-right:8px">J'accepte que mes informations soient utilisées pour traiter cette demande. *</label></div>
+    </div>
+    <div class="actions"><button type="submit">Envoyer ma demande</button><button type="reset" class="secondary">Effacer</button></div>
+   </form>
+   <div id="formMessage" class="notice hidden" role="status"></div>
+   <div class="notice"><b>Confidentialité :</b> ne transmettez pas de mot de passe, de numéro de carte bancaire ou de pièce d'identité via cette démonstration. Les demandes sont enregistrées uniquement dans le stockage local de ce navigateur.</div>
+  </div>
+ </section>
+ <section id="admin" class="hidden">
+  <div class="panel">
+   <h2>Tableau de bord administrateur</h2><p class="section-intro">Vue de démonstration des demandes enregistrées sur cet appareil.</p>
+   <div class="notice"><b>Mode démo uniquement.</b> Il n'y a pas de compte sécurisé ni de serveur. Ne l'utilisez pas pour recevoir de vraies demandes ou prendre des décisions de crédit.</div>
+   <div class="actions"><button id="refreshAdmin" class="secondary">Actualiser</button><button id="exportCsv" class="secondary">Exporter CSV</button></div>
+   <div class="kpis" style="margin-top:18px"><div class="kpi"><b id="countAll">0</b><span>Demandes</span></div><div class="kpi"><b id="countPending">0</b><span>En attente</span></div><div class="kpi"><b id="sumAmount">0 €</b><span>Montant demandé</span></div></div>
+   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Type</th><th>Montant</th><th>Durée</th><th>Statut</th><th>Action</th></tr></thead><tbody id="requestsBody"><tr><td colspan="7">Aucune demande enregistrée.</td></tr></tbody></table></div>
+  </div>
+ </section>
+</main>
+<footer><strong>Credit financier</strong><br>Simulation indicative et dépôt de demande — aucune offre de crédit n'est faite sur ce site de démonstration.<br><span>© <span id="year"></span> Credit financier</span></footer>
+<script>
+const euro = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+const $ = id => document.getElementById(id);
+function getRequests(){try{return JSON.parse(localStorage.getItem('cf_requests')||'[]')}catch{return []}}
+function saveRequests(items){localStorage.setItem('cf_requests',JSON.stringify(items))}
+function calc(){
+ const p=Number($('simAmount').value), months=Number($('simDuration').value), annual=Number($('simRate').value);
+ if(!p||p<1||!months||annual<0||annual>100){$('monthly').textContent='Valeurs invalides';$('simDetails').textContent='Vérifiez le montant, la durée et le taux.';return}
+ const r=annual/100/12, m=r===0?p/months:p*r/(1-Math.pow(1+r,-months));
+ $('monthly').textContent=euro.format(m);
+ $('simDetails').textContent=`Total estimé : ${euro.format(m*months)} · Intérêts estimés : ${euro.format(m*months-p)} · ${months} mensualités`;
+}
+['simAmount','simDuration','simRate'].forEach(id=>$(id).addEventListener('input',calc));calc();
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+ $('client').classList.toggle('hidden',btn.dataset.tab!=='client');
+ $('admin').classList.toggle('hidden',btn.dataset.tab!=='admin');
+ if(btn.dataset.tab==='admin')renderAdmin();
+}));
+$('loanForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const amount=Number($('amount').value),duration=Number($('duration').value);
+ if(amount<100||amount>1000000||!Number.isFinite(amount)){alert('Le montant doit être compris entre 100 € et 1 000 000 €.');return}
+ const request={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:new Date().toISOString(),name:$('fullName').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),type:$('loanType').value,amount,duration,purpose:$('purpose').value.trim(),status:'En attente'};
+ const items=getRequests();items.unshift(request);saveRequests(items);
+ $('formMessage').textContent='Votre demande a été enregistrée dans cette démonstration sur cet appareil. Aucun organisme n’a été contacté et aucun crédit n’a été accordé.';
+ $('formMessage').classList.remove('hidden');$('loanForm').reset();renderAdmin();
+});
+function renderAdmin(){
+ const items=getRequests();$('countAll').textContent=items.length;$('countPending').textContent=items.filter(x=>x.status==='En attente').length;$('sumAmount').textContent=euro.format(items.reduce((s,x)=>s+Number(x.amount||0),0));
+ const body=$('requestsBody');body.replaceChildren();
+ if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Aucune demande enregistrée.';tr.append(td);body.append(tr);return}
+ items.forEach(item=>{
+  const tr=document.createElement('tr');
+  [new Date(item.date).toLocaleDateString('fr-FR'),item.name,item.type,euro.format(item.amount),item.duration+' mois'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+  const statusTd=document.createElement('td'),badge=document.createElement('span');badge.className='status '+(item.status==='Acceptée'?'approved':item.status==='Refusée'?'rejected':'pending');badge.textContent=item.status;statusTd.append(badge);tr.append(statusTd);
+  const action=document.createElement('td'),sel=document.createElement('select');[['En attente','En attente'],['Acceptée','Acceptée'],['Refusée','Refusée']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;o.selected=item.status===v;sel.append(o)});
+  sel.addEventListener('change',()=>{const all=getRequests(),i=all.findIndex(x=>x.id===item.id);if(i>=0){all[i].status=sel.value;saveRequests(all);renderAdmin()}});action.append(sel);tr.append(action);body.append(tr);
+ });
+}
+$('refreshAdmin').addEventListener('click',renderAdmin);
+$('exportCsv').addEventListener('click',()=>{
+ const items=getRequests();if(!items.length){alert('Aucune demande à exporter.');return}
+ const cols=['date','name','email','phone','type','amount','duration','purpose','status'];
+ const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const csv=[cols.join(';'),...items.map(x=>cols.map(k=>quote(x[k])).join(';'))].join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='demandes-credit-financier.csv';a.click();URL.revokeObjectURL(url);
+});
+$('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
